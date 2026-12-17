@@ -1,0 +1,27 @@
+{
+  "name": "ts-senior-bootcamp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remise à niveau TypeScript : de dev Java à senior / tech lead TS",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "tsx scripts/check.ts",
+    "progress": "tsx scripts/progress.ts",
+    "verify-solutions": "tsx scripts/verify-solutions.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "fast-check": "4.11.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}
