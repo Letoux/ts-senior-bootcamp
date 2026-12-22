@@ -64,6 +64,8 @@ export async function checkExercise(ex: Exercise, opts: { solution: boolean; qui
     JSON.stringify(
       {
         extends: "../tsconfig.json",
+        // L'ancien bootcamp était écrit avec cette option stricte ; LeetCode ne l'active pas.
+        compilerOptions: { noUncheckedIndexedAccess: ex.rel.startsWith("archive/") },
         include: [`../${ex.rel}/**/*.ts`],
         exclude: [`../${ex.rel}/solution/**`, `../${ex.rel}/mutants/**`, `../${ex.rel}/**/node_modules/**`],
       },

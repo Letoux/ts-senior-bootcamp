@@ -5,7 +5,7 @@ const args = process.argv.slice(2);
 const solution = args.includes("--solution");
 const query = args.find((a) => !a.startsWith("--"));
 if (!query) {
-  console.log("Usage : npm run check -- <numéro> [--solution]\nExemple : npm run check -- 23");
+  console.log("Usage : pnpm check <numéro> [--solution]\nExemple : pnpm check 23");
   process.exit(2);
 }
 const ex = findExercise(query);

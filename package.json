@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Remise à niveau TypeScript : de dev Java à senior / tech lead TS",
+  "description": "Entraînement LeetCode en TypeScript, hors ligne",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "check": "tsx scripts/check.ts",
+    "reset": "tsx scripts/reset.ts",
     "progress": "tsx scripts/progress.ts",
     "verify-solutions": "tsx scripts/verify-solutions.ts"
   },

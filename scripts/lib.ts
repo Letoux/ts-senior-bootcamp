@@ -37,11 +37,11 @@ export const yellow = c(33);
 export const bold = c(1);
 export const dim = c(2);
 
-export function listExercises(root = ROOT): Exercise[] {
+export function listExercises(root = ROOT, prefix = ""): Exercise[] {
   const out: Exercise[] = [];
-  for (const mod of fs.readdirSync(root).sort()) {
+  for (const mod of fs.readdirSync(path.join(root, prefix)).sort()) {
     if (!/^\d\d-/.test(mod)) continue;
-    const modDir = path.join(root, mod);
+    const modDir = path.join(root, prefix, mod);
     if (!fs.statSync(modDir).isDirectory()) continue;
     for (const ex of fs.readdirSync(modDir).sort()) {
       const m = /^(\d\d)-/.exec(ex);
@@ -55,7 +55,7 @@ export function listExercises(root = ROOT): Exercise[] {
         id: m[1]!,
         slug: ex,
         module: mod,
-        rel: `${mod}/${ex}`,
+        rel: `${prefix}${mod}/${ex}`,
         title,
         starred: /★ Prioritaire/.test(readme),
       });
@@ -65,12 +65,14 @@ export function listExercises(root = ROOT): Exercise[] {
 }
 
 export function findExercise(query: string, root = ROOT): Exercise {
-  const all = listExercises(root);
-  const q = query.trim();
+  // « archive/12 » cible l'ancien bootcamp, « 12 » les problèmes actuels.
+  const archived = query.trim().startsWith("archive/");
+  const all = listExercises(root, archived ? "archive/" : "");
+  const q = query.trim().replace(/^archive\//, "");
   const id = /^\d+$/.test(q) ? q.padStart(2, "0") : null;
-  const found = all.find((e) => (id ? e.id === id : e.slug === q || e.slug.startsWith(q)));
+  const found = all.find((e) => (id ? e.id === id : e.slug === q || e.slug.includes(q)));
   if (!found) {
-    console.error(red(`Exercice introuvable : « ${query} ». Exemple : npm run check -- 23`));
+    console.error(red(`Exercice introuvable : « ${query} ». Exemple : pnpm check 23`));
     process.exit(2);
   }
   return found;
@@ -107,6 +109,11 @@ export function prepareWorkdir(ex: Exercise, withSolution: boolean): string {
         recursive: true,
         filter: (p) => path.basename(p) !== "NOTES.md",
       });
+      // La solution remonte d'un dossier : ses imports partagés perdent un niveau.
+      const main = path.join(dst, "exercise.ts");
+      if (!ex.rel.startsWith("archive/") && fs.existsSync(main)) {
+        fs.writeFileSync(main, fs.readFileSync(main, "utf8").replaceAll('"../../../scripts/', '"../../scripts/'));
+      }
     }
   }
   return tmp;

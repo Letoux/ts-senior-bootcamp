@@ -1,0 +1,4 @@
+// 39 — Climbing Stairs. Lance : pnpm check 39
+export function climbStairs(n: number): number {
+  throw new Error("TODO");
+}

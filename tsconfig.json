@@ -6,7 +6,6 @@
     "moduleResolution": "NodeNext",
     "types": ["node"],
     "strict": true,
-    "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
@@ -16,5 +15,5 @@
     "allowImportingTsExtensions": false
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", ".check", "**/quiz.ts"]
+  "exclude": ["node_modules", ".check", "archive", "**/quiz.ts"]
 }

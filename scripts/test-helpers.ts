@@ -20,3 +20,25 @@ export function expectNoCheats(src: string): void {
 export function expectNotUsed(src: string, pattern: RegExp, what: string): void {
   expect(src, `Interdit dans cet exercice : ${what}`).not.toMatch(pattern);
 }
+
+/** Échoue si `fn` est trop lente : signe d'une complexité trop élevée (souvent deux boucles imbriquées). */
+export function expectFast(fn: () => unknown, maxMs = 1000): void {
+  const start = performance.now();
+  fn();
+  const elapsed = Math.round(performance.now() - start);
+  expect(elapsed, `Trop lent (${elapsed} ms) : cherche une meilleure complexité`).toBeLessThan(maxMs);
+}
+
+const byJson = (a: unknown, b: unknown): number => {
+  const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
+  return x < y ? -1 : x > y ? 1 : 0;
+};
+
+/** Pour comparer des résultats dont l'ordre externe est libre. */
+export const sortOuter = (v: unknown): unknown => (Array.isArray(v) ? [...v].sort(byJson) : v);
+
+/** Pour comparer des résultats dont aucun ordre ne compte (ni externe, ni interne). */
+export const sortDeep = (v: unknown): unknown => (Array.isArray(v) ? v.map(sortDeep).sort(byJson) : v);
+
+/** Remplace -0 par 0 : `toEqual` les distingue, pas l'énoncé. */
+export const noNegativeZero = (v: unknown): unknown => (Array.isArray(v) ? v.map(noNegativeZero) : v === 0 ? 0 : v);

@@ -1,4 +1,4 @@
-// Tableau de progression : npm run progress
+// Tableau de progression : pnpm progress
 import { bold, dim, green, listExercises, red } from "./lib.js";
 import { checkExercise } from "./runner.js";
 
@@ -17,4 +17,4 @@ for (const ex of all) {
 }
 console.log("");
 console.log(bold(`Total : ${done}/${all.length}  ·  Parcours ★ : ${starDone}/${stars} (${Math.round((starDone / Math.max(1, stars)) * 100)} %)`));
-console.log(dim("Astuce : npm run check -- <n> pour le détail d'un exercice."));
+console.log(dim("Astuce : pnpm check <n> pour le détail d'un exercice."));

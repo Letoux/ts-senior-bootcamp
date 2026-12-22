@@ -1,6 +1,6 @@
 // Contrôle qualité du bootcamp : chaque squelette doit ÉCHOUER à la moulinette,
 // chaque solution type doit la RÉUSSIR.
-// Usage : npm run verify-solutions [-- --module 04] [-- --only 23,24]
+// Usage : pnpm verify-solutions [--module 04] [--only 23,24]
 import os from "node:os";
 import { bold, green, listExercises, red } from "./lib.js";
 import { checkExercise } from "./runner.js";
